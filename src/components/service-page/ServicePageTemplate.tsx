@@ -108,8 +108,7 @@ export default function ServicePageTemplate({ data, serviceSlug }: ServicePageTe
       <WhyChooseUs data={data} />
       {relevantProjects.length > 0 && (
         <FeaturedProjects 
-          title={data.projectsTitle}
-          subtitle={data.projectsSubtitle}
+          data={data}
           projects={relevantProjects.map(project => ({
             id: project.id,
             title: project.title,
@@ -118,9 +117,9 @@ export default function ServicePageTemplate({ data, serviceSlug }: ServicePageTe
             image: project.image,
             tags: project.technologies,
             results: project.results,
-            caseStudyUrl: project.caseStudyUrl
+            caseStudyUrl: project.caseStudyUrl,
+            category: project.category || data.title
           }))}
-          serviceType={data.title}
         />
       )}
       <ServiceCTA 

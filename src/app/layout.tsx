@@ -15,15 +15,62 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "RayDesignTechnologies - Digital Solutions for Business Growth",
-  description: "Empowering businesses with innovative digital solutions that solve complex challenges and drive sustainable growth. Based in the UK.",
-  keywords: "web development, digital solutions, UK, business growth, technology",
-  authors: [{ name: "RayDesignTechnologies" }],
+  title: 'RayDesign Technologies - Premium Web Development & Design',
+  description: 'Professional web development, UI/UX design, and digital solutions. Transform your business with cutting-edge technology and stunning design.',
+  keywords: 'web development, UI/UX design, React, Next.js, digital solutions, responsive design',
+  authors: [{ name: 'RayDesign Technologies' }],
+  creator: 'RayDesign Technologies',
+  publisher: 'RayDesign Technologies',
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  metadataBase: new URL('https://raydesign.tech'),
+  alternates: {
+    canonical: '/',
+  },
+  icons: {
+    icon: '/favicon.svg',
+    shortcut: '/favicon.svg',
+    apple: '/favicon.svg',
+  },
   openGraph: {
-    title: "RayDesignTechnologies - Digital Solutions for Business Growth",
-    description: "Empowering businesses with innovative digital solutions that solve complex challenges and drive sustainable growth.",
-    type: "website",
-    locale: "en_GB",
+    title: 'RayDesign Technologies - Premium Web Development & Design',
+    description: 'Professional web development, UI/UX design, and digital solutions. Transform your business with cutting-edge technology and stunning design.',
+    url: 'https://raydesign.tech',
+    siteName: 'RayDesign Technologies',
+    images: [
+      {
+        url: '/og-image.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'RayDesign Technologies - Premium Web Development & Design',
+      },
+    ],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'RayDesign Technologies - Premium Web Development & Design',
+    description: 'Professional web development, UI/UX design, and digital solutions. Transform your business with cutting-edge technology and stunning design.',
+    images: ['/og-image.jpg'],
+    creator: '@raydesigntech',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  verification: {
+    google: 'your-google-verification-code',
   },
 };
 

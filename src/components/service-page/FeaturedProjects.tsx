@@ -1,11 +1,15 @@
-import { ServiceData } from '@/data/services';
+import { ServiceData } from '@/components/service-page/ServicePageTemplate';
 import Image from 'next/image';
 
 interface FeaturedProjectsProps {
   data: ServiceData;
+  projects?: any[]; // Projects passed from the template
 }
 
-export default function FeaturedProjects({ data }: FeaturedProjectsProps) {
+export default function FeaturedProjects({ data, projects = [] }: FeaturedProjectsProps) {
+  // Use projects from data if available, otherwise use passed projects
+  const projectsToShow = data.projects || projects;
+
   return (
     <section id="projects" className="py-24 bg-muted/30">
       <div className="container mx-auto px-6">
@@ -13,17 +17,16 @@ export default function FeaturedProjects({ data }: FeaturedProjectsProps) {
           {/* Header */}
           <div className="text-center mb-16">
             <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-6">
-              Featured Projects
+              {data.projectsTitle || 'Featured Projects'}
             </h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Explore some of our recent work and see how we've helped businesses 
-              like yours achieve their goals through exceptional design and development.
+              {data.projectsSubtitle || 'Explore some of our recent work and see how we\'ve helped businesses like yours achieve their goals through exceptional design and development.'}
             </p>
           </div>
 
           {/* Projects Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {data.projects.map((project, index) => (
+            {projectsToShow.map((project, index) => (
               <div
                 key={index}
                 className="bg-card border border-border rounded-xl overflow-hidden card-hover group animate-fade-in"
@@ -42,7 +45,7 @@ export default function FeaturedProjects({ data }: FeaturedProjectsProps) {
                   {/* Project Type Badge */}
                   <div className="absolute top-4 left-4">
                     <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-medium">
-                      {project.category}
+                      {project.category || 'Project'}
                     </span>
                   </div>
                 </div>

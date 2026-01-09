@@ -1,4 +1,4 @@
-import { ServiceData } from '@/data/services';
+import { ServiceData } from '@/components/service-page/ServicePageTemplate';
 
 interface ServiceOverviewProps {
   data: ServiceData;
@@ -12,18 +12,18 @@ export default function ServiceOverview({ data }: ServiceOverviewProps) {
           {/* Main Overview */}
           <div className="mb-16">
             <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-8">
-              {data.overview.title}
+              {data.overviewTitle}
             </h2>
             <p className="text-lg text-muted-foreground mb-8 leading-relaxed">
-              {data.overview.description}
+              {data.overviewDescription}
             </p>
             
             <div className="bg-card border border-border p-8 rounded-xl">
               <h3 className="text-2xl font-semibold text-card-foreground mb-4">
-                What You'll Get
+                Why This Matters
               </h3>
               <p className="text-muted-foreground leading-relaxed">
-                {data.overview.whatYouGet}
+                {data.importance}
               </p>
             </div>
           </div>
@@ -35,7 +35,7 @@ export default function ServiceOverview({ data }: ServiceOverviewProps) {
                 Common Problems We Solve
               </h4>
               <ul className="space-y-3">
-                {data.overview.problems.map((problem, index) => (
+                {data.problems.map((problem, index) => (
                   <li key={index} className="flex items-start">
                     <span className="text-destructive mr-2 mt-1">✗</span>
                     <span className="text-destructive/80">{problem}</span>
@@ -49,7 +49,7 @@ export default function ServiceOverview({ data }: ServiceOverviewProps) {
                 Our Solution Benefits
               </h3>
               <ul className="space-y-4">
-                {data.overview.benefits.map((benefit, index) => (
+                {data.benefits.map((benefit, index) => (
                   <li key={index} className="flex items-start">
                     <div className="flex-shrink-0 w-6 h-6 bg-success rounded-full flex items-center justify-center mr-3 mt-0.5">
                       <span className="text-success-foreground text-sm font-bold">✓</span>
